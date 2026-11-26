@@ -1,0 +1,571 @@
+/* ==============================
+   UNIVERSAL SETTINGS
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --midnight: #0B1020;
+    --cyan: #38BDF8;
+    --violet: #8B5CF6;
+    --cloud: #F1F5F9;
+    --panel: #151D31;
+    --muted: #B7C2D6;
+
+    --heading-font: "Orbitron", sans-serif;
+    --body-font: "Inter", sans-serif;
+}
+
+
+/* ==============================
+   BODY
+================================= */
+
+body {
+    margin: 0;
+    background: var(--midnight);
+    color: var(--cloud);
+    font-family: var(--body-font);
+    line-height: 1.65;
+}
+
+
+/* ==============================
+   HEADER
+================================= */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 5vw, 4rem);
+    border-bottom: 1px solid #26314b;
+    background: #080c18;
+}
+
+
+/* ==============================
+   BRAND
+================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--midnight);
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    font-family: var(--heading-font);
+    font-weight: 700;
+}
+
+.brand-mark.large {
+    width: 70px;
+    height: 70px;
+    font-size: 1.3rem;
+}
+
+.brand-name {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.brand-tagline {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.document-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+================================= */
+
+main {
+    width: min(100% - 2rem, 1050px);
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.hero {
+    padding: 4.5rem clamp(1rem, 4vw, 3rem);
+    margin: 2rem 0;
+    border: 1px solid #283451;
+    border-radius: 24px;
+    background: radial-gradient(
+        circle at top right,
+        #24345d,
+        transparent 55%
+    ), var(--panel);
+}
+
+.eyebrow,
+.section-number,
+.font-label {
+    color: var(--cyan);
+    font-family: var(--heading-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+}
+
+
+/* ==============================
+   HEADINGS
+================================= */
+
+h1,
+h2,
+h3 {
+    font-family: var(--heading-font);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin: 0.35rem 0;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--cyan);
+    margin-top: 0.4rem;
+}
+
+.intro-copy {
+    max-width: 68ch;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   PLAN SECTIONS
+================================= */
+
+.plan-section {
+    padding: 2rem 0 3rem;
+    border-bottom: 1px solid #26314b;
+}
+
+.plan-section h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    margin: 0.2rem 0 1rem;
+}
+
+.plan-section > p:not(.section-number) {
+    color: var(--muted);
+    max-width: 75ch;
+}
+
+
+/* ==============================
+   SITE NAME CARD
+================================= */
+
+.name-card,
+.feature-card,
+.font-sample,
+.wireframe-panel {
+    background: var(--panel);
+    border: 1px solid #283451;
+    border-radius: 16px;
+}
+
+.name-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.name-card h3 {
+    margin: 0 0 0.3rem;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+
+/* ==============================
+   FEATURE CARDS
+================================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.feature-card {
+    padding: 1.25rem;
+}
+
+.feature-card h3 {
+    margin: 0.5rem 0;
+}
+
+.feature-card p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.feature-icon {
+    color: var(--cyan);
+    font-size: 1.6rem;
+}
+
+
+/* ==============================
+   SCENARIOS
+================================= */
+
+.scenario-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.scenario-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid #283451;
+}
+
+.scenario-list li span {
+    color: var(--cyan);
+    font-family: var(--heading-font);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+
+/* ==============================
+   COLOR SCHEMA
+================================= */
+
+.palette {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.swatch {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    background: var(--panel);
+    border: 1px solid #283451;
+    border-radius: 12px;
+}
+
+.swatch-color {
+    width: 76px;
+    height: 76px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    border: 1px solid #ffffff30;
+}
+
+
+/* Individual Color Swatches */
+
+.midnight {
+    background: #0B1020;
+}
+
+.cyan {
+    background: #38BDF8;
+}
+
+.violet {
+    background: #8B5CF6;
+}
+
+.cloud {
+    background: #F1F5F9;
+}
+
+
+/* Color Information */
+
+.swatch p {
+    margin: 0;
+    display: grid;
+    gap: 0.15rem;
+}
+
+.swatch code {
+    color: var(--cyan);
+    font-size: 0.85rem;
+}
+
+.swatch small {
+    color: var(--muted);
+}
+
+
+/* ==============================
+   TYPOGRAPHY SECTION
+================================= */
+
+.font-samples {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.font-sample {
+    padding: 1.5rem;
+}
+
+.orbitron-sample h3 {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+}
+
+.inter-sample h3,
+.inter-sample p {
+    font-family: var(--body-font);
+}
+
+.font-sample p {
+    color: var(--muted);
+}
+
+
+/* ==============================
+   WIREFRAMES
+================================= */
+
+.wireframe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.wireframe-panel {
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.wireframe-panel h3 {
+    color: var(--cyan);
+    margin-top: 0;
+}
+
+
+/* Wireframe Containers */
+
+.wire {
+    border: 1px dashed #61718f;
+    padding: 0.5rem;
+    background: #0e1528;
+    color: #c7d4e8;
+    font-size: 0.65rem;
+}
+
+
+/* Wireframe Header and Footer */
+
+.wf-header,
+.wf-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.65rem;
+    border: 1px solid #52617e;
+    background: #1a2540;
+}
+
+
+/* Wireframe Hero */
+
+.wf-hero {
+    min-height: 140px;
+    margin: 0.5rem 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #52617e;
+    background: #263552;
+    text-align: center;
+}
+
+.wf-hero b {
+    font-family: var(--heading-font);
+    font-size: 1rem;
+}
+
+
+/* Wireframe Button */
+
+.wf-hero button {
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    border-radius: 5px;
+    color: #0b1020;
+    background: var(--cyan);
+    font-size: 0.6rem;
+}
+
+
+/* Wireframe Blocks */
+
+.wf-block {
+    padding: 0.7rem;
+    margin: 0.5rem 0;
+    border: 1px solid #52617e;
+    background: #1a2540;
+}
+
+
+/* Small Wireframe Cards */
+
+.wf-mini {
+    margin-top: 0.4rem;
+    padding: 0.5rem;
+    background: #263552;
+    border: 1px dashed #627391;
+}
+
+
+/* Placeholder Text Lines */
+
+.wf-text-lines {
+    height: 32px;
+    margin-top: 0.6rem;
+    background: repeating-linear-gradient(
+        to bottom,
+        #52617e 0 2px,
+        transparent 2px 9px
+    );
+    opacity: 0.6;
+}
+
+.wf-text-lines.short {
+    height: 18px;
+}
+
+
+/* Wireframe Footer */
+
+.wf-footer {
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+
+/* Desktop Wireframe Layout */
+
+.desktop .wf-feature-row,
+.desktop .wf-two-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+}
+
+.desktop .wf-two-col {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.desktop .wf-block {
+    min-height: 80px;
+}
+
+
+/* ==============================
+   FINAL PROJECT NOTE
+================================= */
+
+.final-note {
+    border-bottom: 0;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.site-footer {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    background: #080c18;
+    font-size: 0.85rem;
+}
+
+.site-footer p {
+    margin: 0.3rem;
+}
+
+
+/* ==============================
+   TABLET AND LARGER SCREENS
+================================= */
+
+@media screen and (min-width: 650px) {
+
+    .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .palette {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wireframe-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        align-items: start;
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP SCREENS
+================================= */
+
+@media screen and (min-width: 900px) {
+
+    .font-samples {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
