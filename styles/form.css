@@ -1,0 +1,273 @@
+/* General page styles */
+* {
+    box-sizing: border-box;
+}
+
+
+:root {
+    --ink: #172033;
+    --surface: #ffffff;
+    --page: #f2f5f9;
+    --primary: #2457a6;
+    --primary-dark: #173d78;
+    --accent: #f0b429;
+    --muted: #5b6575;
+    --border: #d2d9e3;
+    --heading-font: Arial, sans-serif;
+    --body-font: Arial, Helvetica, sans-serif;
+}
+
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+
+.site-header {
+    padding: 1.5rem 1rem;
+    background: var(--primary-dark);
+    color: white;
+    text-align: center;
+}
+
+
+.site-header h1 {
+    margin: 0;
+    font-family: var(--heading-font);
+}
+
+
+.site-header p {
+    margin: 0.4rem 0 0;
+}
+
+
+main {
+    width: min(100% - 2rem, 650px);
+    margin: 2rem auto;
+}
+
+
+form,
+.confirmation-card {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #17203312;
+}
+
+
+fieldset {
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+
+legend {
+    padding: 0 0.4rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+
+label {
+    display: block;
+    margin: 0.8rem 0 0.35rem;
+    font-weight: 600;
+}
+
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem;
+    border: 1px solid #8b97a8;
+    border-radius: 6px;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+}
+
+
+textarea {
+    resize: vertical;
+}
+
+
+.required-note {
+    color: #a32424;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+
+.optional-note,
+.field-hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+
+.field-hint {
+    margin: 0.2rem 0 0.7rem;
+}
+
+
+.rating-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.5rem 0 1rem;
+}
+
+
+.rating-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+
+.rating-choice input {
+    margin: 0;
+}
+
+
+.rating-choice label {
+    margin: 0;
+    color: #b57a00;
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+}
+
+
+.checkbox-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.7rem 0;
+}
+
+
+.checkbox-choice input {
+    width: 20px;
+    height: 20px;
+}
+
+
+.checkbox-choice label {
+    margin: 0;
+    font-weight: normal;
+}
+
+
+.submit-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+.submit-button:hover,
+.submit-button:focus {
+    background: var(--primary-dark);
+}
+
+
+input:focus,
+select:focus,
+textarea:focus,
+.submit-button:focus,
+.return-link:focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+.confirmation-card h2 {
+    margin-top: 0;
+    color: var(--primary-dark);
+}
+
+
+.review-details {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--page);
+    border-radius: 8px;
+}
+
+
+.review-details p {
+    margin: 0.5rem 0;
+    overflow-wrap: anywhere;
+}
+
+
+.counter-message {
+    padding: 0.75rem;
+    background: #e7effb;
+    border-radius: 8px;
+}
+
+
+.return-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+.site-footer {
+    padding: 1.5rem 1rem;
+    background: var(--primary-dark);
+    color: white;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+
+.site-footer p {
+    margin: 0.3rem;
+}
+
+
+/* Tablet and desktop layout */
+@media screen and (min-width: 650px) {
+    main {
+        width: min(100% - 3rem, 700px);
+    }
+
+    form,
+    .confirmation-card {
+        padding: 2rem;
+    }
+
+    .rating-options {
+        gap: 1.2rem;
+    }
+}
