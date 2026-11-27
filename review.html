@@ -1,35 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Youngchi Pee">
-    <meta name="description" content="Submit a product review by rating a product, selecting useful features, sharing your installation date, and providing optional feedback.">
 
-    <title>Product Review Form | WDD 131</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Youngchi Pee">
+
+    <meta name="description" content="Review submission confirmation page displaying your product review details and the total number of reviews submitted.">
+
+    <title>Review Submitted | WDD 131</title>
 
     <link rel="stylesheet" href="styles/form.css">
 
-    <script src="scripts/form.js" defer></script>
+    <script src="scripts/review.js" defer></script>
+
 </head>
+
 <body>
-    <header class="site-header">
+
+    <header>
+
         <h1>Review Submitted</h1>
-        <p>Thank you for sharing your feedback!</p>
+
+        <p>Thank you for sharing your experience!</p>
+
     </header>
+
     <main>
+
         <section class="confirmation-card">
-            <h2>Thank You!</h2>
-            <p>Your product review has been received.</p>
-            <div id="review-details" class="review-details"></div>
-            <p class="counter-message">Reviews submitted from this browser: <strong id="review-count">0</strong></p>
-            <a class="return-link" href="form.html">Submit Another Review</a>
+
+            <h2>🎉 Thank You!</h2>
+
+            <p>
+                Your product review has been successfully submitted.
+            </p>
+
+            <h3>Your Review Details</h3>
+
+            <div id="reviewDetails">
+
+                <p>
+                    Loading review details...
+                </p>
+
+            </div>
+
+            <div class="review-counter">
+
+                <h3>Total Reviews Submitted</h3>
+
+                <p id="reviewCount">
+                    0
+                </p>
+
+            </div>
+
+            <a href="form.html" class="return-button">
+                Submit Another Review
+            </a>
+
         </section>
+
     </main>
-    <footer class="site-footer">
-        <p>© <span id="currentyear"></span> | WDD 131: Dynamic Web Fundamentals</p>
-        <p>Product Review Form Assignment</p>
-        <p>Last Modified: <span id="lastmodified"></span></p>
+
+    <footer>
+
+        <p>
+            &copy; <span id="currentYear"></span>
+            Youngchi Pee
+        </p>
+
+        <p>
+            Last Modified:
+            <span id="lastModified"></span>
+        </p>
+
     </footer>
+
 </body>
+
 </html>

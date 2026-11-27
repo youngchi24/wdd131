@@ -1,39 +1,71 @@
+// Product Array
+
 const products = [
     {
-        id: "fc-1888",
-        name: "flux capacitor",
-        averagerating: 4.5
+        id: "fc-1885",
+        name: "Flux Capacitor"
     },
     {
-        id: "fc-2050",
-        name: "power laces",
-        averagerating: 4.7
+        id: "fc-2000",
+        name: "Power Laces"
     },
     {
-        id: "fs-1987",
-        name: "time circuits",
-        averagerating: 3.5
+        id: "fc-3000",
+        name: "Time Circuits"
     },
     {
-        id: "ac-2000",
-        name: "low voltage reactor",
-        averagerating: 3.9
+        id: "fc-4000",
+        name: "Low Voltage Reactor"
     },
     {
-        id: "jj-1969",
-        name: "warp equalizer",
-        averagerating: 5.0
+        id: "fc-5000",
+        name: "Warp Drive"
     }
 ];
 
+
+// Select Product Dropdown
+
 const productSelect = document.querySelector("#product");
 
+
+// Create Product Options
+
 products.forEach((product) => {
+
     const option = document.createElement("option");
-    option.textContent = product.name;
+
     option.value = product.id;
-    productSelect.append(option);
+
+    option.textContent = product.name;
+
+    productSelect.appendChild(option);
+
 });
 
-document.querySelector("#currentyear").textContent = new Date().getFullYear();
-document.querySelector("#lastmodified").textContent = document.lastModified;
+
+// Create a Unique Submission ID
+
+const submissionInput = document.querySelector("#submissionId");
+
+const reviewForm = document.querySelector("form");
+
+reviewForm.addEventListener("submit", () => {
+
+    submissionInput.value = crypto.randomUUID();
+
+});
+
+
+// Footer Year
+
+const currentYear = document.querySelector("#currentYear");
+
+currentYear.textContent = new Date().getFullYear();
+
+
+// Last Modified
+
+const lastModified = document.querySelector("#lastModified");
+
+lastModified.textContent = document.lastModified;

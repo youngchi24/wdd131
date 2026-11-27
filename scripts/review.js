@@ -1,43 +1,195 @@
-const params = new URLSearchParams(window.location.search);
-const productId = params.get("product");
+// Product Array
 
 const products = [
-    { id: "fc-1888", name: "flux capacitor" },
-    { id: "fc-2050", name: "power laces" },
-    { id: "fs-1987", name: "time circuits" },
-    { id: "ac-2000", name: "low voltage reactor" },
-    { id: "jj-1969", name: "warp equalizer" }
+    {
+        id: "fc-1885",
+        name: "Flux Capacitor"
+    },
+    {
+        id: "fc-2000",
+        name: "Power Laces"
+    },
+    {
+        id: "fc-3000",
+        name: "Time Circuits"
+    },
+    {
+        id: "fc-4000",
+        name: "Low Voltage Reactor"
+    },
+    {
+        id: "fc-5000",
+        name: "Warp Drive"
+    }
 ];
 
-const reviewDetails = document.querySelector("#review-details");
+
+// Get URL Parameters
+
+const params = new URLSearchParams(window.location.search);
 
 
-// Count only visits to this page that include a submitted product selection.
-if (productId) {
-    const reviewCount = Number(localStorage.getItem("reviewCount") || 0) + 1;
-    localStorage.setItem("reviewCount", reviewCount);
-    document.querySelector("#review-count").textContent = reviewCount;
+// Review Details Container
 
-    const product = products.find((item) => item.id === productId);
-    const productName = product ? product.name : "Unknown product";
-    const rating = params.get("rating") || "Not provided";
-    const installed = params.get("installed") || "Not provided";
-    const features = params.getAll("features");
-    const writtenReview = params.get("review") || "No written review provided.";
-    const username = params.get("username") || "Anonymous";
+const reviewDetails = document.querySelector("#reviewDetails");
 
-    reviewDetails.innerHTML = `
-        <p><strong>Product:</strong> ${productName}</p>
-        <p><strong>Rating:</strong> ${rating} out of 5</p>
-        <p><strong>Date Installed:</strong> ${installed}</p>
-        <p><strong>Useful Features:</strong> ${features.length ? features.join(", ") : "None selected"}</p>
-        <p><strong>Written Review:</strong> ${writtenReview}</p>
-        <p><strong>Name:</strong> ${username}</p>
-    `;
-} else {
-    document.querySelector("#review-count").textContent = localStorage.getItem("reviewCount") || "0";
-    reviewDetails.innerHTML = "<p>No review data was found. Please submit the form first.</p>";
+
+// Function to Create Review Detail
+
+function addDetail(label, value) {
+
+    const paragraph = document.createElement("p");
+
+    paragraph.classList.add("review-detail");
+
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+
+    const span = document.createElement("span");
+
+    span.textContent = value;
+
+    paragraph.appendChild(strong);
+
+    paragraph.appendChild(span);
+
+    reviewDetails.appendChild(paragraph);
+
 }
 
-document.querySelector("#currentyear").textContent = new Date().getFullYear();
-document.querySelector("#lastmodified").textContent = document.lastModified;
+
+// Get Product ID
+
+const productId = params.get("product");
+
+
+// Find Product
+
+const selectedProduct = products.find((product) => {
+    return product.id === productId;
+});
+
+
+// Display Review Details
+
+if (selectedProduct) {
+
+    reviewDetails.innerHTML = "";
+
+    addDetail("Product", selectedProduct.name);
+
+    addDetail("Rating", params.get("rating") + " out of 5");
+
+    addDetail("Installation Date", params.get("installDate"));
+
+    // Get Selected Features
+
+    const features = params.getAll("feature");
+
+    if (features.length > 0) {
+
+        addDetail("Useful Features", features.join(", "));
+
+    } else {
+
+        addDetail("Useful Features", "None selected");
+
+    }
+
+    // Get Written Review
+
+    const writtenReview = params.get("review");
+
+    if (writtenReview) {
+
+        addDetail("Written Review", writtenReview);
+
+    } else {
+
+        addDetail("Written Review", "No written review provided");
+
+    }
+
+    // Get User Name
+
+    const userName = params.get("userName");
+
+    if (userName) {
+
+        addDetail("Submitted By", userName);
+
+    } else {
+
+        addDetail("Submitted By", "Anonymous");
+
+    }
+
+} else {
+
+    reviewDetails.textContent = "No review information was found.";
+
+}
+
+
+// Review Counter
+
+let reviewCount = Number(localStorage.getItem("reviewCount")) || 0;
+
+
+// Get Submission ID
+
+const submissionId = params.get("submissionId");
+
+
+// Get Counted Submission IDs
+
+let countedSubmissions = JSON.parse(
+    localStorage.getItem("countedSubmissions")
+) || [];
+
+
+// Count Only Valid New Submissions
+
+if (
+    selectedProduct &&
+    submissionId &&
+    !countedSubmissions.includes(submissionId)
+) {
+
+    reviewCount++;
+
+    countedSubmissions.push(submissionId);
+
+    localStorage.setItem(
+        "reviewCount",
+        reviewCount
+    );
+
+    localStorage.setItem(
+        "countedSubmissions",
+        JSON.stringify(countedSubmissions)
+    );
+
+}
+
+
+// Display Review Count
+
+const reviewCountDisplay = document.querySelector("#reviewCount");
+
+reviewCountDisplay.textContent = reviewCount;
+
+
+// Footer Year
+
+const currentYear = document.querySelector("#currentYear");
+
+currentYear.textContent = new Date().getFullYear();
+
+
+// Last Modified
+
+const lastModified = document.querySelector("#lastModified");
+
+lastModified.textContent = document.lastModified;
