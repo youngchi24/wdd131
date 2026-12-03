@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Youngchi Pee">
+    <meta name="description" content="Share your thoughts, suggestions, and opinions about the Young-chi pee AI operating system concept through the project feedback form.">
+    <title>Feedback | Young-chi pee</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/main.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">Young-chi pee</a>
+
+            <button id="menuButton" aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul id="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="feedback.html" class="active">Feedback</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+
+            <p class="eyebrow">YOUR VOICE MATTERS</p>
+
+            <h1>Share Your Feedback</h1>
+
+            <p>
+                What do you think about an AI-powered operating system?
+                Share your ideas and help improve this concept.
+            </p>
+
+        </section>
+
+        <section class="feedback-section section">
+
+            <form id="feedbackForm">
+
+                <div class="form-group">
+
+                    <label for="name">Your Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="interest">Which feature interests you most?</label>
+
+                    <select id="interest" name="interest" required>
+
+                        <option value="" disabled selected>
+                            Select a feature
+                        </option>
+
+                        <option value="AI Assistant">
+                            AI Assistant
+                        </option>
+
+                        <option value="Smart Automation">
+                            Smart Automation
+                        </option>
+
+                        <option value="Unified Workspace">
+                            Unified Workspace
+                        </option>
+
+                        <option value="Privacy and Control">
+                            Privacy and Control
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="rating">
+                        How would you rate this concept?
+                    </label>
+
+                    <select id="rating" name="rating" required>
+
+                        <option value="" disabled selected>
+                            Select your rating
+                        </option>
+
+                        <option value="5">Excellent</option>
+
+                        <option value="4">Very Good</option>
+
+                        <option value="3">Good</option>
+
+                        <option value="2">Fair</option>
+
+                        <option value="1">Needs Improvement</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Your Suggestions
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Tell us what you think..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <button type="submit" class="button">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+            <div id="feedbackMessage" class="feedback-message" aria-live="polite"></div>
+
+            <div class="feedback-counter">
+
+                <h2>Community Feedback</h2>
+
+                <p>
+                    Total submissions:
+                    <span id="feedbackCount">0</span>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            &copy; <span id="currentYear"></span> Young-chi pee
+        </p>
+
+        <a href="references.html">References</a>
+
+    </footer>
+
+</body>
+
+</html>
